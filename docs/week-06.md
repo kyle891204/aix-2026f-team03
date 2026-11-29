@@ -20,7 +20,7 @@
 
 ## 브랜치 이름 규칙 / Branch naming rule
 
-
+최종 운영 기준은 `feat/*`, `fix/*`, `docs/*` 등 작업별 브랜치에서 PR을 열고, 다른 팀원 1명의 리뷰를 거쳐 `main`에 병합하는 방식이다. [서비스 저장소의 브랜치 운영 규칙](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/development.md#브랜치-운영-규칙)
 
 ## 커밋 메시지 규칙 / Commit message rule
 
@@ -33,6 +33,7 @@
 ## 브랜치 보호 설정 / Branch protection
 
 - [ ] 설정 완료 Done
+- 최종 개발 문서의 2026-11-17 확인 기록에는 `main` 보호 규칙이 비활성 상태라고 적혀 있다. 팀의 PR 리뷰 규칙은 별도로 적용한다. [보호 설정 확인 기록](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/development.md#6-github-보호-설정-현황)
 
 ## 성찰 / Reflection — 리뷰가 형식적이지 않으려면
 

@@ -16,6 +16,16 @@
 | 로직 / Logic |API 경계 예정: ProfileController, SchoolController, CommunityController, LifeInfoController -> 요청 검증 및 서비스 호출<br/><br/>공통예정: ProfileService(프로필, 선호 언어 검증, 조회, 저장, 수정<br/>AuthService - 로그인과 열람, 수정 권한 확인<br/><br/>학교예정: PreparationService(입국출국예정일과체크리스트정리)<br/>NoticeAnalysisService (공지 대상, 마감, 행동, 서류 추출), MatchingService(프로필과 공지 조건 비교 및 해당 이유 생성), CourseNoticeService(과목별공지, 과제, 학습자료 처리), ScheduleService(공지 학사일정 조회와 개인 일정 저장)<br/> <br/>Life예정: CommunityService(자유, 장터, 질문 게시판과 글 답변 처리), TranslationService(학교 공지와 life 글, 답글 번역, 원문 보존 실패 재시도),<br/>FacilityService(지역별 병원, 마트, 약국 정보처리), EmergencyContactService(현재 국가와 사용자 국적에 맞는 긴급연락처 제공)|React 컴포넌트, css, 화면 배치, 라우팅에 의존하지 않는다.<br/>특정 DB의 SQL이나 LMS, AI, 지도 공급자의 통신 방식에 직접 의존하지 않는다. 저장 조회와 외부 요청은 Repository, Adapter 인터페이스를 통해 처리한다. |
 | 데이터 / Data |현재: HanyangLmsClient.java(lms 과목 공지 및 과제 조회)<br/><br/>저장소 예정: ProfileRepository, ReparationRepository, NoticeRepository, ScheduleRepository, PostRepository, CommentRepository, TranslationRepository, FacilityRepository, EmergencyContactRepository<br/><br/>외부 연동 예정: SchoolNoticeAdapter(학교, 국제처, 단과대 공개 공지 수집, LlmAdapter(공지 분석, 요약, 번역 요청과 응답 처리), MapAdapter(시설 위치, 주소 운영시간 조회), OfficialContactAdapter(112, 119와 국적별 대사관, 영사관 정보 조회) |화면 구성, React 상태, 사용자의 클릭 순서에 의존하지 않는다.<br/>공지의 사용자 해당 여부, 일정 저장 여부, 번역 대상 결정 같은 업무 판단을 직접 처리하지 않는다. 저장소와 외부 서비스의 데이터를 조회, 저장하고 외부 응답을 공통 데이터 형식으로 변환하는 역할을 담당한다.<br/|
 
+### 최종 시연 아키텍처 / Final demo architecture
+
+위 그림과 모듈 표는 7주차 설계 당시 기록이다. 최종 서비스의 구성과 실제 파일 위치는 [아키텍처](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/architecture.md)와 [API 계약](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/api.md)을 따른다.
+
+- 표현 계층은 Vercel의 React 프런트엔드, API와 로직은 Render의 Spring Boot 백엔드에서 실행한다. Google 로그인은 백엔드 세션을 사용한다.
+- 학교 공개 공지와 AI 분석 결과는 서버 메모리에 둔다. 프로필과 게시판은 브라우저의 현재 탭(`sessionStorage`), 개인 일정과 입출국 체크리스트는 해당 브라우저(`localStorage`)에 저장한다. 회원 DB와 게시글 저장 API는 이번 구현 범위에서 제외했다.
+- 학교 공지 상세는 Gemini 분석·번역에 연결하고, 과목알림에는 공통 데모 계정의 Canvas 데이터를 사용한다. 편의시설은 직접 확인한 주요 시설 15곳과 현재 지도 범위의 카카오 검색을 제공한다. 지역 선택 메뉴와 GPS 검색은 제외했다.
+
+근거: [배포](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/deployment.md) · [프로필](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/profile.md) · [게시판](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/boards.md) · [편의시설](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/nearby-facilities.md#L18)
+
 ## 2. 이슈 / Issues
 
 > 이슈 = **앞으로 할 일** / An issue is work to be done.
@@ -23,6 +33,7 @@
 > Add the issue number to commits, and close the issue when its criteria are met.
 
 - **A팀: 강수연, 이재림 | B팀: 김용태, 송선우**
+- 아래 표와 마일스톤의 번호는 **7주차 계획 번호**다. [서비스 저장소 이슈](https://github.com/kyle891204/aix-2026-NEST/issues)에서는 계획 #1~#13이 실제 #4~#16, 계획 #14~#17이 실제 #17~#20, 계획 #18~#20이 실제 #21~#23에 대응한다. 예를 들어 학교·LIFE 전환은 [#4](https://github.com/kyle891204/aix-2026-NEST/issues/4), 실행·환경설정·운영 문서는 [#18](https://github.com/kyle891204/aix-2026-NEST/issues/18), MVP 완료 조건 검수는 [#23](https://github.com/kyle891204/aix-2026-NEST/issues/23)이다.
 
 | # | 제목 / Title | 라벨 / Label | 담당 / Assignee | 완료 조건 / Acceptance Criteria |
 |---|---|---|---|---|
