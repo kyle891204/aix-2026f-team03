@@ -55,7 +55,7 @@
 - 시연 URL: [NEST 로그인](https://aix-2026-nest.vercel.app/login). 프런트는 Vercel, 백엔드는 Render에 배포하며 둘 다 운영 브랜치는 `main`이다. Vercel이 `/api/*`를 Render로 전달한다. [배포 문서](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/deployment.md)
 - 로컬 실행은 Java 21·Node 24 기준이다. `backend/`에서 `./mvnw spring-boot:run`, 별도 터미널의 `frontend/`에서 `npm ci`, `npm run dev`를 실행한다. [인증 환경설정과 로컬 실행](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/auth.md#L48) · [LMS 로컬 실행](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/lms.md#L40)
 - 배포본 과목알림은 로그인 후 별도 데모 암호로 공통 LMS 계정의 데이터를 조회한다. 사용자별 LMS 인증은 시연 범위에서 제외했다. [공통 계정 시연 설정](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/deployment.md#L24)
-- [PR #83](https://github.com/kyle891204/aix-2026-NEST/pull/83)은 미병합 상태다. PR 브랜치의 화면 비교·자동 테스트와 배포본 재확인은 구분한다. 다른 PC의 실행 기록에는 실행자, 날짜, 환경, 기준 커밋, 결과를 남긴다.
+- [PR #83](https://github.com/kyle891204/aix-2026-NEST/pull/83)은 2026년 11월 28일 `main`에 병합됐다. 병합 후 배포본 재확인 결과는 별도로 기록한다. 다른 PC의 실행 기록에는 실행자, 날짜, 환경, 기준 커밋, 결과를 남긴다.
 
 - [ ] 이번 활동에서 AI를 사용했다면 `PROMPTS.md`에 기록했습니다 / Logged any AI use in `PROMPTS.md`
 

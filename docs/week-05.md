@@ -169,7 +169,7 @@ flowchart LR
 |---|---|
 | T1~T3 프로필·언어 | 학번과 비자는 받지 않는다. 프로필과 선호 언어는 계정별로 현재 탭에 저장하며 같은 탭의 새로고침과 재로그인에서 복원된다. [프로필](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/profile.md) |
 | T4~T8 공지·대시보드 | 학교·국제처·단과대 공개 공지를 수집한다. SCHOOL 홈 카드에는 `해당` 공지를 표시하며, `확인 필요` 상태는 전체공지에서 확인할 수 있다. [공지](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/notices.md) · [홈 카드 필터](https://github.com/kyle891204/aix-2026-NEST/blob/main/frontend/src/features/dashboard/api.ts#L36) |
-| T9 개인 일정 | 저장 가능한 학교 공지·과목 공지·과제의 마감을 계정별로 이 브라우저에 저장한다. 같은 일정은 두 번 저장하지 않는다. [일정](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/schedule.md) |
+| T9 개인 일정 | ‘학교 학사일정’ 탭에서 끝나지 않은 학사일정을 개인 일정에 추가한다. 마감이 남은 학교 공지·과목 공지·과제도 저장할 수 있다. 저장한 일정은 계정별로 이 브라우저에 남는다. 같은 일정은 두 번 저장하지 않는다. [일정](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/schedule.md) |
 | T10 분석 정확성 | ‘공지 10개 중 8개 이상 일치’는 계획한 합격 기준이다. 별도 검수 결과가 확인되기 전에는 이 기준의 달성 여부를 미확인으로 둔다. |
 | T11~T13 LIFE 시연 | 게시글과 답글은 같은 탭에 저장하고, 한국어·영어·중국어 예시로 번역과 원문 전환을 확인한다. 새 글과 답글은 다른 탭·브라우저·기기에 공유되지 않는다. [게시판](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/boards.md) · [번역 시연](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/translation.md) |
 | 입출국·LMS | 비자별 행정 안내 대신 예정일과 일반 체크리스트를 제공한다. 과목알림은 개인별 연결 대신 공통 데모 계정으로 시연한다. [입출국](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/immigration.md) · [과목알림](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/features/courses.md) |
