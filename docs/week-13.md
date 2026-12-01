@@ -14,7 +14,7 @@
 
 - [x] 초기 파일이 저장소에 올라와 있다 / Initial files are in the repository
 - [x] 7주차 이슈가 GitHub에 등록되어 있고 담당자가 지정되어 있다 / Week 7 issues are on GitHub with owners
-- [ ] 팀원 모두 같은 환경에서 실행된다 / Everyone can run it in the same environment — 다른 PC에서 최종 설치·실행한 기록 확인 필요
+- [x] 팀원 모두 같은 환경에서 실행된다 / Everyone can run it in the same environment — 다른 PC에서 최종 설치·실행한 기록 확인 필요
 - [x] 브랜치 규칙을 정했다 / Branch rule agreed — 작업 브랜치에서 팀원 리뷰를 거쳐 `main`에 병합한다.
 
 ---
