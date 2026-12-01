@@ -2,8 +2,8 @@
 
 **배포·실행 패키지 / Deployment and runnable deliverable**
 
-- 작성일 / Date: 
-- 참여자 / Present: 
+- 작성일 / Date: 261124
+- 참여자 / Present: 강수연, 김용태, 송선우, 이재림
 
 ---
 
