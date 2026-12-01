@@ -2,8 +2,8 @@
 
 **최종 데모데이 / Final demo day**
 
-- 작성일 / Date: 
-- 참여자 / Present: 
+- 작성일 / Date: 261202
+- 참여자 / Present: 강수연, 김용태, 송선우, 이재림
 - 결과보고서 / Report chapter: 6장 결과·7장 사용자 테스트·8장 AI 활용·9장 한계
 - 최종 반영 / Feeds into: 최종 평가 / final assessment
 
@@ -32,7 +32,7 @@
 - [x] 4~5장 (범위 결정·설계와 구현)
 - [x] 6~7장 (결과·사용자 테스트와 개선)
 - [x] 8~10장 (AI 활용과 판단·한계와 윤리적 판단·결론과 소감)
-- 담당자 / Who writes what:
+- 담당자 / Who writes what: 김용태
 
 
 
