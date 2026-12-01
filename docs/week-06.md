@@ -2,21 +2,21 @@
 
 **저장소와 첫 PR / Repository and first pull request**
 
-- 작성일 / Date: 
-- 참여자 / Present: 
+- 작성일 / Date: 261007
+- 참여자 / Present: 강수연, 김용태, 송선우, 이재림
 - 최종 반영 / Feeds into: 제출물 ① 저장소 / Submission ①
 
 ---
 
 ## 초기 파일 / Initial files
 
-- [ ] README
-- [ ] LICENSE
-- [ ] .gitignore
+- [x] README
+- [x] LICENSE
+- [x] .gitignore
 
 ## 팀원 초대 수락 / Invitations accepted
 
-- [ ] 전원 All
+- [x] 전원 All
 
 ## 브랜치 이름 규칙 / Branch naming rule
 
@@ -32,7 +32,7 @@
 
 ## 브랜치 보호 설정 / Branch protection
 
-- [ ] 설정 완료 Done
+- [x] 설정 완료 Done
 - 최종 개발 문서의 2026-11-17 확인 기록에는 `main` 보호 규칙이 비활성 상태라고 적혀 있다. 팀의 PR 리뷰 규칙은 별도로 적용한다. [보호 설정 확인 기록](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/development.md#6-github-보호-설정-현황)
 
 ## 성찰 / Reflection — 리뷰가 형식적이지 않으려면
