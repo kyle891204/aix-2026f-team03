@@ -1,4 +1,4 @@
-# Week 07 팀 활동지 / Team Activity
+# Week 07 팀 활동지 / Team Activity 
 
 | 팀명 / Team | 작성일 / Date | 참여자 / Members |
 |---|---|---|
