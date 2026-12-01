@@ -34,7 +34,7 @@ At least two normal paths + one failure path. If "How to check" is empty, it is 
 | AC-2 | 정상 Normal | WHEN 사용자가 다국어 커뮤니티 게시판에 모국어로 질문 글을 등록하면 THE 시스템은  SHALL 해당 글을 열람하는 다른 사용자의 앱 설정 언어로 자동 번역하여 화면에 제공한다. | 스페인어로 작성된 테스트글을 등록한 뒤, 앱 설정 언어가 한국어 또는 영어인 다른 계정으로 접속하여 해당 글이 설정 언어로 정상 번역되어 보이는지 확인한다. |
 | AC-3 | 실패 Failure | IF 사용자가 필수 프로필 정보를 누락한 상태로 맞춤 타임라인 생성을 요청하는 경우 THEN THE 시스템은  SHALL 타임라인 생성을 중단하고 누락도니 필수 정보를 기입하라는 경고 팝업 메시지를 표시한다. | 필수 정보인 거주형태를 빈칸으로 둔 채 타임라인 생성 버튼을 클릭했을 때, 생성 프로세스가 멈추고 정보 입력 요구 알림창이 뜨는지 확인한다. |
 
-> 확인할 동작이 더 있으면 AC-4부터 행을 추가해 쓰십시오.
+> 확인할 동작이 더 있으면 AC-4부터 행을 추가해 쓰십시오. 
 > If there are more behaviors to check, add rows from AC-4.
 
 - [ ] 이번 활동에서 AI를 사용했다면 `PROMPTS.md`에 기록했습니다 / Logged any AI use in `PROMPTS.md`
