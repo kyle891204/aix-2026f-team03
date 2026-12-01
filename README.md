@@ -3,7 +3,7 @@
 > 한양대 ERICA 유학생이 학교 공지에서 자신이 해야 할 일을 확인하고, 익숙한 언어로 게시글과 주변 생활정보를 살펴볼 수 있는 서비스입니다.
 > NEST helps international students at Hanyang University ERICA find out what they need to do after reading a notice and explore community posts and local information in their preferred language.
 
-**배포 URL / Live URL:** https://aix-2026-nest.vercel.app/login
+**배포 URL / Live URL:** https://aix-2026-nest.vercel.app/login · [최종 시연 영상](https://www.youtube.com/watch?v=KDwimYUblEE)
 
 ## 1. 문제 정의 / Problem Definition
 
@@ -20,13 +20,16 @@
 
 ## 2. 사용자 확인 / User Validation
 
-인터뷰 3명 요지 / Summary of three interviews:
+사전 인터뷰 4명 요지 / Summary of four interviews (2026년 10월 29일)
 
 1. A(스위스 대학 3학년)는 학교 공지보다 현지 행정기관 공지가 더 어렵다고 했다. 학교 공지는 모르는 부분을 전담 직원에게 물을 수 있었다.
 2. B(캐나다 대학 2학년)는 긴 과제 공지에 할 일이 많으면 헷갈려 생성형 AI로 요약했다. 학교 공지 요약과 개인 상황에 맞는 행정 안내를 원했다.
 3. C(캐나다 대학 4학년)는 최근 한 달 동안 공지를 이해하는 데 어려움이 없었으며 별도로 필요한 기능도 없다고 답했다.
+4. D(말레이시아 유학 경험자)는 서면 응답에서 행사 공지의 내용과 목적을 이해하기 어려워 번역 앱에 옮겨 읽었고, 생활 정보는 친구·선배에게 먼저 물었다고 답했다.
 
-같은 날(2026년 10월 29일) 서면으로 응답한 D(말레이시아 유학 경험자)는 행사 공지의 내용과 목적을 이해하기 어려워 번역 앱에 원문을 옮겨 읽었다. 네 명 모두 공지 때문에 일을 놓치거나 늦게 마친 경험은 없었다. 팀은 공지를 번역한 뒤 대상·할 일·마감을 다시 찾고 정리하는 수고를 줄이는 데 집중했다.
+최근 한 달간 공지를 이해하기 어려웠던 횟수는 A~D 순서로 1회, 2회, 0회, 2회였다. 네 명 모두 공지 때문에 일을 놓치거나 늦게 마친 경험은 없었다. 팀은 공지를 번역한 뒤 대상·할 일·마감을 다시 찾고 정리하는 수고를 줄이는 데 집중했다.
+
+11월 26일에는 사전 인터뷰 참여자 중 팀 외 2명에게 배포본 사용을 요청했다. 보고서에 사용 소감이 기록된 1명은 ‘쉬운 설명’에서 대상·서류·마감을 한눈에 볼 수 있었지만, 목록에 ‘확인 필요’가 뜬 이유는 상세를 열어야 알 수 있었다고 했다. AI의 배포본 점검 13개 항목은 별도로 기록했다.
 
 ## 3. 실행 방법 / How to Run
 
@@ -48,15 +51,17 @@ npm ci
 npm run dev
 ```
 
-브라우저에서 `http://localhost:5173`을 열면 게스트로 동의·프로필 입력 후 SCHOOL과 LIFE를 둘러볼 수 있다. Windows PowerShell 명령은 [서비스 저장소의 실행 방법](https://github.com/kyle891204/aix-2026-NEST#3-실행-방법--how-to-run)을 참고한다.
+브라우저에서 `http://localhost:5173`을 열면 게스트로 동의·프로필 입력 후 SCHOOL과 LIFE를 둘러볼 수 있다. 게스트 모드에서 백엔드를 재시작하면 새 게스트 ID가 발급되어 동의·프로필을 다시 입력해야 하고 이전 ID로 저장한 개인 일정도 보이지 않는다. 11월 29일 송선우가 새 Windows PC에서 프론트·백엔드 실행과 API 연결을 확인했다. Windows PowerShell 명령은 [서비스 저장소의 실행 방법](https://github.com/kyle891204/aix-2026-NEST#3-실행-방법--how-to-run)을 참고한다.
 
-필요한 환경변수 / Required environment variables: Google 로그인은 `GOOGLE_CLIENT_ID`, 공지 분석·번역은 `GEMINI_API_KEY`, 공통 데모 계정의 과목 조회는 `LMS_API_TOKEN`을 백엔드에 설정한다. 지도는 프론트의 `VITE_KAKAO_MAP_JS_KEY`를 사용한다. 공개 배포의 LMS 시연에는 별도 데모 암호가 필요하다. [백엔드 환경설정 예시](https://github.com/kyle891204/aix-2026-NEST/blob/main/backend/.env.example) · [프론트 환경설정 예시](https://github.com/kyle891204/aix-2026-NEST/blob/main/frontend/.env.example) · [배포 문서](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/deployment.md)
+시연할 때는 SCHOOL의 전체공지에서 공지 상세를 먼저 연다. 첫 조회 때 AI가 공지를 분석하고 결과를 서버 메모리에 저장한다. 홈의 ‘나에게 해당하는 공지’에는 분석 결과가 내 프로필에 ‘해당’하는 공지만 표시되므로 서버 재시작 직후에는 목록이 비어 있을 수 있다.
+
+필요한 환경변수 / Required environment variables: Google 로그인은 `GOOGLE_CLIENT_ID`, 공지 분석·번역은 `GEMINI_API_KEY`, 공통 데모 계정의 과목 조회는 `LMS_API_TOKEN`을 백엔드에 설정한다. 지도는 프론트의 `VITE_KAKAO_MAP_JS_KEY`를 사용한다. 개발용 키는 팀에 문의한다. 공개 배포에서는 방문자가 데모 암호를 입력해 공통 계정의 과목을 조회한다. `VITE_DEMO_GUEST`는 백엔드 게스트 모드 없이 프론트 화면을 미리 보는 설정이다. [백엔드 환경설정 예시](https://github.com/kyle891204/aix-2026-NEST/blob/main/backend/.env.example) · [프론트 환경설정 예시](https://github.com/kyle891204/aix-2026-NEST/blob/main/frontend/.env.example) · [배포 문서](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/deployment.md)
 
 ## 4. 아키텍처 / Architecture
 
 ![architecture](https://raw.githubusercontent.com/kyle891204/aix-2026-NEST/main/docs/architecture.png)
 
-- 표현 계층 / Presentation: React가 SCHOOL·LIFE 화면, 선호 언어와 원문 전환을 담당한다. 프로필과 게시글·댓글은 현재 탭에, 개인 일정과 체크리스트는 계정별로 같은 브라우저에 저장한다.
+- 표현 계층 / Presentation: React가 SCHOOL·LIFE 화면, 선호 언어와 원문 전환을 담당한다. 프로필·동의·화면 언어·게시글·댓글은 현재 탭에, 개인 일정·입출국 체크리스트·공지별 할 일 체크는 계정별로 같은 브라우저에 저장한다. 회원 DB와 프로필·동의의 서버 저장, 개인별 LMS 연결은 이번 시연 범위에서 제외했다.
 - 로직 계층 / Logic: Spring Boot가 인증·세션을 확인하고, 공지에서 추출한 조건과 사용자 프로필을 비교해 해당 여부와 이유를 반환한다. 단과대는 공지 조회 범위를 정하는 데 쓴다.
 - 데이터 계층 / Data: 학교·국제처·단과대 공개 게시판에서 공지를 수집해 분석 결과와 함께 서버 메모리에 보관한다. 학사일정은 JSON으로 제공하고, 과목알림은 공통 데모 계정의 Canvas LMS API에서 읽는다. [서비스 구조 문서](https://github.com/kyle891204/aix-2026-NEST/blob/main/docs/architecture.md)
 
